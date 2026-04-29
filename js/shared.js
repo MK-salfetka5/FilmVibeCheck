@@ -258,13 +258,13 @@ function navigateTo(pageId) {
 async function loadPageContent(pageId) {
   const container = document.getElementById("main-container");
   try {
-    const response = await fetch(`pages/${pageId}.html`);
+    const response = await fetch(`/pages/${pageId}.html`);
     const html = await response.text();
     container.innerHTML = html;
 
     // Load and execute corresponding JS file
     const script = document.createElement("script");
-    script.src = `js/${pageId}.js`;
+    script.src = `/js/${pageId}.js`;
     script.onload = () => {
       // Call init function if it exists
       if (typeof init === "function") {
